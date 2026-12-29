@@ -4,14 +4,14 @@ type Locale = 'en' | 'ar' | 'pl' | 'fr' | 'tr';
 const pick = (locale: string): Locale => (['en','ar','pl','fr','tr'].includes(locale) ? locale as Locale : 'en');
 
 const items: { img?: string; img2?: string; icon?: string; names: Record<Locale, string> }[] = [
-  { img: '/images/products/ajwa_dates.jpg', img2: '/images/products/sukkari_dates.jpg', names: { en: 'Premium Dates', ar: 'تمور فاخرة', pl: 'Daktyle premium', fr: 'Dattes premium', tr: 'Premium Hurma' } },
-  { img: '/images/products/green_picholine_olives.jpg', names: { en: 'Olives', ar: 'زيتون', pl: 'Oliwki', fr: 'Olives', tr: 'Zeytin' } },
-  { img: '/images/products/mixed_pickles.jpg', names: { en: 'Mixed Pickles', ar: 'مخلل مشكل', pl: 'Pikle mieszane', fr: 'Pickles mixtes', tr: 'Karışık Turşu' } },
-  { img: '/images/products/olive_oil_bottle.jpg', names: { en: 'EVOO', ar: 'زيت زيتون بكر ممتاز', pl: 'Oliwa extra virgin', fr: "Huile d'olive extra vierge", tr: 'Sızma Zeytinyağı' } },
+  { img: '/images/products/dates.jpg', img2: '/images/products/dates.jpg', names: { en: 'Premium Dates', ar: 'تمور فاخرة', pl: 'Daktyle premium', fr: 'Dattes premium', tr: 'Premium Hurma' } },
+  { img: 'https://pypmryfymdndhuvsptot.supabase.co/storage/v1/object/public/product-images/products/1798322031437-tbpw1s.jpg', names: { en: 'Olives', ar: 'زيتون', pl: 'Oliwki', fr: 'Olives', tr: 'Zeytin' } },
+  
+  { img: 'https://pypmryfymdndhuvsptot.supabase.co/storage/v1/object/public/product-images/products/1798322097113-lfvo5.jpg', names: { en: 'EVOO', ar: 'زيت زيتون بكر ممتاز', pl: 'Oliwa extra virgin', fr: "Huile d'olive extra vierge", tr: 'Sızma Zeytinyağı' } },
   { icon: '🌿', names: { en: 'Herbs', ar: 'أعشاب', pl: 'Zioła', fr: 'Herbes', tr: 'Otlar' } },
   { icon: '🌶️', names: { en: 'Spices', ar: 'توابل', pl: 'Przyprawy', fr: 'Épices', tr: 'Baharatlar' } },
-  { icon: '🍯', names: { en: 'Honey', ar: 'عسل', pl: 'Miód', fr: 'Miel', tr: 'Bal' } },
-  { icon: '🚢', names: { en: 'Shipping', ar: 'الشحن', pl: 'Wysyłka', fr: 'Expédition', tr: 'Nakliye' } },
+  { img: 'https://pypmryfymdndhuvsptot.supabase.co/storage/v1/object/public/product-images/products/1798322064347-nimu6e.jpg', names: { en: 'Honey', ar: 'عسل', pl: 'Miód', fr: 'Miel', tr: 'Bal' } },
+  { icon: '🚢', names: { en: 'Exporting worldwide', ar: 'تصدير إلى جميع أنحاء العالم', pl: 'Eksport na cały świat', fr: 'Exportation dans le monde entier', tr: 'Dünya çapında ihracat' } },
 ];
 
 export function ProductMarquee({ locale }: { locale: string }) {
