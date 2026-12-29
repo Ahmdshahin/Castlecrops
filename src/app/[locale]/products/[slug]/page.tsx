@@ -115,7 +115,7 @@ export default async function ProductDetailPage({
             {product.packaging_options && product.packaging_options.length > 0 && (
               <div className="mb-10 p-6 border border-cream-line bg-black-soft/50 rounded">
                 <h3 className="text-xl font-serif text-cream mb-4 border-b border-cream-line pb-2">
-                  {t('availablePackaging')}
+                  {({en:'Available Packaging / Weights',ar:'التغليف والأوزان المتاحة',pl:'Dostępne opakowania / wagi',tr:'Mevcut Ambalaj / Ağırlıklar',fr:'Emballages / poids disponibles'} as any)[locale] || t('availablePackaging')}
                 </h3>
                 <ul className="grid grid-cols-2 gap-3">
                   {product.packaging_options.map((opt: string, i: number) => (
