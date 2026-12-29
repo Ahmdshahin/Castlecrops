@@ -10,7 +10,7 @@ import 'react-phone-number-input/style.css';
 
 export const RfqForm = () => {
   const t = useTranslations('contact.form');
-  const locale = useLocale();
+  const locale = useLocale(); const rfqLabels: Record<string, { port: string; sample: string; pallet: string }> = { en: { port: 'Destination port', sample: 'Sample', pallet: '1 Pallet' }, ar: { port: 'ميناء الوجهة', sample: 'عينة', pallet: '1 باليت' }, pl: { port: 'Port docelowy', sample: 'Próbka', pallet: '1 paleta' }, fr: { port: 'Port de destination', sample: 'Échantillon', pallet: '1 palette' }, tr: { port: 'Varış limanı', sample: 'Numune', pallet: '1 palet' } }; const rfq = rfqLabels[locale] ?? rfqLabels.en;
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [phone, setPhone] = useState<string>('');
