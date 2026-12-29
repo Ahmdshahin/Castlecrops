@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Link from 'next/link';
 import Image from 'next/image';
-import dynamic from 'next/dynamic';
+import dynamic from 'next/dynamic'; import { ProductMarquee, TradeSpecs } from '../../components/TradeSections';
 
 const SealDivider = dynamic(() => import('../../components/SealDivider').then(mod => mod.SealDivider), { ssr: true });
 
@@ -59,7 +59,7 @@ export default async function HomePage({
   }
     
   return (
-    <main>
+    <main>      <ProductMarquee locale={locale} />      <TradeSpecs locale={locale} />
       <section className="hero" id="home">
         <div className="hero-bg">
           <Image src="/images/hero_bg.jpg" alt="Agricultural Illustrations" fill sizes="100vw" className="object-cover opacity-25 mix-blend-lighten" priority />
