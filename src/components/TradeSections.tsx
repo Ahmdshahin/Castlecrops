@@ -18,13 +18,13 @@ export function ProductMarquee({ locale }: { locale: string }) {
   const lang = pick(locale);
   const loop = [...items, ...items];
   return (
-    <section aria-label="Products" style={{ overflow: 'hidden', padding: '24px 0' }}>
+    <section aria-label="Products" style={{ overflow: 'hidden', padding: '10px 0', background: '#f7c948', color: '#1a1a1a' }}>
       <style>{`@keyframes cc-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}`}</style>
-      <div style={{ display: 'flex', gap: 16, width: 'max-content', animation: 'cc-marquee 40s linear infinite' }}>
+      <div style={{ display: 'flex', gap: 36, alignItems: 'center', width: 'max-content', animation: 'cc-marquee 40s linear infinite' }}>
         {loop.map((item, i) => (
-          <figure key={i} style={{ width: 220, margin: 0, textAlign: 'center' }}>
-            <Image src={item.img} alt={item.names[lang]} width={220} height={160} style={{ objectFit: 'cover', borderRadius: 12, width: 220, height: 160 }} />
-            <figcaption style={{ paddingTop: 8, fontWeight: 600 }}>{item.names[lang]}</figcaption>
+          <figure key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, margin: 0 }}>
+            <Image src={item.img} alt={item.names[lang]} width={56} height={56} style={{ objectFit: 'cover', borderRadius: '50%', width: 56, height: 56 }} />
+            <figcaption style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{item.names[lang]}</figcaption>
           </figure>
         ))}
       </div>
