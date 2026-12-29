@@ -227,11 +227,11 @@ export const RfqForm = () => {
 
       <div className="form-field">
         <label htmlFor="quantity">{t('quantity')}</label>
-        <input type="text" id="quantity" name="quantity" placeholder={t('quantityPlaceholder')} />
+        <select id="quantity" name="quantity" required><option value="Sample">{rfq.sample}</option><option value="1 Pallet">{rfq.pallet}</option><option value="20ft container">20ft</option><option value="40ft container">40ft</option></select>
       </div>
 
       <div className="form-field">
-        <label htmlFor="message">{t('message')}</label>
+        <label htmlFor="destinationPort">{rfq.port}</label><input type="text" id="destinationPort" name="destinationPort" required placeholder={rfq.port} /></div><div className="form-field"><label htmlFor="message">{t('message')}</label>
         <textarea id="message" name="message" rows={4}></textarea>
       </div>
 
