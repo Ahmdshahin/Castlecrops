@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { getGalleryImages } from '../../utils/upload';
+import { getGalleryImages } from '../../utils/gallery';
 import { useDialog } from './CustomDialog';
 
 type ImagePickerProps = {

@@ -1,5 +1,5 @@
-'use server';
-
+// Internal server helpers. Do not add 'use server' here: it would expose these uploads as
+// public endpoints. Callers must check the admin role first with requireAdminRole().
 import { supabaseAdmin as supabase } from '../services/supabaseAdmin';
 export async function uploadImage(file: File | null): Promise<string | null> {
   if (!file || file.size === 0) return null;
@@ -83,30 +83,4 @@ export async function uploadPdf(file: File | null): Promise<string | null> {
     .getPublicUrl(fileName);
     
   return publicUrlData.publicUrl;
-}
-
-export async function getGalleryImages(): Promise<{ name: string, url: string, created_at: string | null }[]> {
-  const { data: files, error } = await supabase.storage
-    .from('media')
-    .list('', {
-      limit: 100,
-      sortBy: { column: 'created_at', order: 'desc' }
-    });
-
-  if (error || !files) {
-    console.error('Error fetching gallery images:', error);
-    return [];
-  }
-
-  // Filter out the `.emptyFolderPlaceholder` if it exists
-  const validFiles = files.filter(f => f.name !== '.emptyFolderPlaceholder');
-
-  return validFiles.map(file => {
-    const { data } = supabase.storage.from('media').getPublicUrl(file.name);
-    return {
-      name: file.name,
-      url: data.publicUrl,
-      created_at: file.created_at
-    };
-  });
 }

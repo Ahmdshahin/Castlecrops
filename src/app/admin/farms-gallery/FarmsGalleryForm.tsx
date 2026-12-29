@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { updateFarmsGallery, uploadFarmsGalleryImage } from './actions';
-import { getGalleryImages } from '../../../utils/upload';
+import { getGalleryImages } from '../../../utils/gallery';
 import { useAdminT } from '../../../components/admin/AdminLangProvider';
 import Image from 'next/image';
 import { locales, localeLabels } from '../../../i18n.config';

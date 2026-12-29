@@ -1,4 +1,4 @@
-import { getGalleryImages } from '../../../utils/upload';
+import { getGalleryImages } from '../../../utils/gallery';
 import { GalleryManager } from './GalleryManager';
 
 export const dynamic = 'force-dynamic';
