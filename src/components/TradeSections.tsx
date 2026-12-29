@@ -4,7 +4,7 @@ type Locale = 'en' | 'ar' | 'pl' | 'fr' | 'tr';
 const pick = (locale: string): Locale => (['en','ar','pl','fr','tr'].includes(locale) ? locale as Locale : 'en');
 
 const items: { img?: string; img2?: string; icon?: string; names: Record<Locale, string> }[] = [
-  { img: '/images/products/dates.jpg', img2: '/images/products/dates.jpg', names: { en: 'Premium Dates', ar: 'تمور فاخرة', pl: 'Daktyle premium', fr: 'Dattes premium', tr: 'Premium Hurma' } },
+  { img: '/images/products/media-generation-exactly-two-large-natural-medj-0-d370c3ed-6a38-458b-807d-d2a2a32a0d0f.webp', names: { en: 'Premium Dates', ar: 'تمور فاخرة', pl: 'Daktyle premium', fr: 'Dattes premium', tr: 'Premium Hurma' } },
   { img: 'https://pypmryfymdndhuvsptot.supabase.co/storage/v1/object/public/product-images/products/1798322031437-tbpw1s.jpg', names: { en: 'Pickled Olives', ar: 'زيتون مخلل', pl: 'Oliwki marynowane', fr: 'Olives marinées', tr: 'Salamura Zeytin' } },
   
   { img: 'https://pypmryfymdndhuvsptot.supabase.co/storage/v1/object/public/product-images/products/1798322097113-lfvo5.jpg', names: { en: 'EVOO', ar: 'زيت زيتون بكر ممتاز', pl: 'Oliwa extra virgin', fr: "Huile d'olive extra vierge", tr: 'Sızma Zeytinyağı' } },
