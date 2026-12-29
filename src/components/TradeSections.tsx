@@ -5,11 +5,11 @@ const pick = (locale: string): Locale => (['en','ar','pl','fr','tr'].includes(lo
 
 const items: { img?: string; img2?: string; icon?: string; names: Record<Locale, string> }[] = [
   { img: '/images/products/dates.jpg', img2: '/images/products/dates.jpg', names: { en: 'Premium Dates', ar: 'تمور فاخرة', pl: 'Daktyle premium', fr: 'Dattes premium', tr: 'Premium Hurma' } },
-  { img: 'https://pypmryfymdndhuvsptot.supabase.co/storage/v1/object/public/product-images/products/1798322031437-tbpw1s.jpg', names: { en: 'Olives', ar: 'زيتون', pl: 'Oliwki', fr: 'Olives', tr: 'Zeytin' } },
+  { img: 'https://pypmryfymdndhuvsptot.supabase.co/storage/v1/object/public/product-images/products/1798322031437-tbpw1s.jpg', names: { en: 'Pickled Olives', ar: 'زيتون مخلل', pl: 'Oliwki marynowane', fr: 'Olives marinées', tr: 'Salamura Zeytin' } },
   
   { img: 'https://pypmryfymdndhuvsptot.supabase.co/storage/v1/object/public/product-images/products/1798322097113-lfvo5.jpg', names: { en: 'EVOO', ar: 'زيت زيتون بكر ممتاز', pl: 'Oliwa extra virgin', fr: "Huile d'olive extra vierge", tr: 'Sızma Zeytinyağı' } },
-  { icon: '🌿', names: { en: 'Herbs', ar: 'أعشاب', pl: 'Zioła', fr: 'Herbes', tr: 'Otlar' } },
-  { icon: '🌶️', names: { en: 'Spices', ar: 'توابل', pl: 'Przyprawy', fr: 'Épices', tr: 'Baharatlar' } },
+  { img: 'https://nocischkvnhxkzpaockq.supabase.co/storage/v1/object/public/media/1798294398970-u1gis.jpg', names: { en: 'Mixed Pickles', ar: 'مخلل مشكل', pl: 'Pikle mieszane', fr: 'Pickles mixtes', tr: 'Karışık Turşu' } },   { img: '/images/products/media-generation-premium-realistic-product-phot-0-936ea0c6-a0ef-42b9-9fcf-9952d319fc02.webp', names: { en: 'Herbs', ar: 'أعشاب', pl: 'Zioła', fr: 'Herbes', tr: 'Otlar' } },
+  { img: 'https://nocischkvnhxkzpaockq.supabase.co/storage/v1/object/public/media/1798294323742-feqylj.jpg', names: { en: 'Spices', ar: 'توابل', pl: 'Przyprawy', fr: 'Épices', tr: 'Baharatlar' } },
   { img: 'https://pypmryfymdndhuvsptot.supabase.co/storage/v1/object/public/product-images/products/1798322064347-nimu6e.jpg', names: { en: 'Honey', ar: 'عسل', pl: 'Miód', fr: 'Miel', tr: 'Bal' } },
   { icon: '🚢', names: { en: 'Exporting worldwide', ar: 'تصدير إلى جميع أنحاء العالم', pl: 'Eksport na cały świat', fr: 'Exportation dans le monde entier', tr: 'Dünya çapında ihracat' } },
 ];
