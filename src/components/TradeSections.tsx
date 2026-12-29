@@ -1,30 +1,30 @@
-import Image from 'next/image';
+
 
 type Locale = 'en' | 'ar' | 'pl' | 'fr' | 'tr';
 const pick = (locale: string): Locale => (['en','ar','pl','fr','tr'].includes(locale) ? locale as Locale : 'en');
 
-const items: { img: string; names: Record<Locale, string> }[] = [
-  { img: '/images/products/ajwa_dates_premium.jpg', names: { en: 'Ajwa Dates', ar: 'تمر عجوة', pl: 'Daktyle Ajwa', fr: 'Dattes Ajwa', tr: 'Acve Hurması' } },
-  { img: '/images/products/sukkari_dates_premium.jpg', names: { en: 'Sukkari Dates', ar: 'تمر سكري', pl: 'Daktyle Sukkari', fr: 'Dattes Sukkari', tr: 'Sukkari Hurması' } },
-  { img: '/images/products/deglet_nour_dates.jpg', names: { en: 'Deglet Nour Dates', ar: 'تمر دقلة نور', pl: 'Daktyle Deglet Nour', fr: 'Dattes Deglet Nour', tr: 'Deglet Nour Hurması' } },
-  { img: '/images/products/mabroom_dates_premium.jpg', names: { en: 'Mabroom Dates', ar: 'تمر مبروم', pl: 'Daktyle Mabroom', fr: 'Dattes Mabroom', tr: 'Mabroom Hurması' } },
-  { img: '/images/products/olive_oil_premium.jpg', names: { en: 'Extra Virgin Olive Oil', ar: 'زيت زيتون بكر ممتاز', pl: 'Oliwa extra virgin', fr: "Huile d'olive extra vierge", tr: 'Sızma Zeytinyağı' } },
-  { img: '/images/products/green_picholine_olives.jpg', names: { en: 'Green Picholine Olives', ar: 'زيتون بيكوال أخضر', pl: 'Zielone oliwki Picholine', fr: 'Olives vertes Picholine', tr: 'Yeşil Picholine Zeytin' } },
-  { img: '/images/products/black_manzanilla_olives.jpg', names: { en: 'Black Manzanilla Olives', ar: 'زيتون مانزانيلا أسود', pl: 'Czarne oliwki Manzanilla', fr: 'Olives noires Manzanilla', tr: 'Siyah Manzanilla Zeytin' } },
-  { img: '/images/products/stuffed_green_olives.jpg', names: { en: 'Stuffed Green Olives', ar: 'زيتون أخضر محشو', pl: 'Zielone oliwki faszerowane', fr: 'Olives vertes farcies', tr: 'Dolgulu Yeşil Zeytin' } },
+const items: { img?: string; img2?: string; icon?: string; names: Record<Locale, string> }[] = [
+  { img: '/images/products/ajwa_dates.jpg', img2: '/images/products/sukkari_dates.jpg', names: { en: 'Premium Dates', ar: 'تمور فاخرة', pl: 'Daktyle premium', fr: 'Dattes premium', tr: 'Premium Hurma' } },
+  { img: '/images/products/green_picholine_olives.jpg', names: { en: 'Olives', ar: 'زيتون', pl: 'Oliwki', fr: 'Olives', tr: 'Zeytin' } },
+  { img: '/images/products/mixed_pickles.jpg', names: { en: 'Mixed Pickles', ar: 'مخلل مشكل', pl: 'Pikle mieszane', fr: 'Pickles mixtes', tr: 'Karışık Turşu' } },
+  { img: '/images/products/olive_oil_bottle.jpg', names: { en: 'EVOO', ar: 'زيت زيتون بكر ممتاز', pl: 'Oliwa extra virgin', fr: "Huile d'olive extra vierge", tr: 'Sızma Zeytinyağı' } },
+  { icon: '🌿', names: { en: 'Herbs', ar: 'أعشاب', pl: 'Zioła', fr: 'Herbes', tr: 'Otlar' } },
+  { icon: '🌶️', names: { en: 'Spices', ar: 'توابل', pl: 'Przyprawy', fr: 'Épices', tr: 'Baharatlar' } },
+  { icon: '🍯', names: { en: 'Honey', ar: 'عسل', pl: 'Miód', fr: 'Miel', tr: 'Bal' } },
+  { icon: '🚢', names: { en: 'Shipping', ar: 'الشحن', pl: 'Wysyłka', fr: 'Expédition', tr: 'Nakliye' } },
 ];
 
 export function ProductMarquee({ locale }: { locale: string }) {
   const lang = pick(locale);
   const loop = [...items, ...items];
   return (
-    <section aria-label="Products" style={{ overflow: 'hidden', padding: '10px 0', background: '#f7c948', color: '#1a1a1a' }}>
-      <style>{`@keyframes cc-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}`}</style>
-      <div style={{ display: 'flex', gap: 36, alignItems: 'center', width: 'max-content', animation: 'cc-marquee 40s linear infinite' }}>
+    <section dir="ltr" aria-label="Products" style={{ overflow: 'hidden', padding: '10px 0', background: '#f7c948', color: '#1a1a1a', opacity: 1, visibility: 'visible', minHeight: 76 }}>
+      <style>{`@keyframes cc-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}.cc-track{display:flex!important;opacity:1!important;visibility:visible!important}`}</style>
+      <div className="cc-track" style={{ display: 'flex', gap: 36, alignItems: 'center', width: 'max-content', minWidth: '100%', paddingInline: 18, opacity: 1, visibility: 'visible', animation: 'cc-marquee 40s linear infinite', willChange: 'transform' }}>
         {loop.map((item, i) => (
-          <figure key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, margin: 0 }}>
-            <Image src={item.img} alt={item.names[lang]} width={56} height={56} style={{ objectFit: 'cover', borderRadius: '50%', width: 56, height: 56 }} />
-            <figcaption style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{item.names[lang]}</figcaption>
+          <figure key={i} style={{ display: 'flex', flex: '0 0 auto', alignItems: 'center', gap: 10, margin: 0, opacity: 1, visibility: 'visible' }}>
+            {item.img ? <img src={item.img} alt={item.names[lang]} width={56} height={56} loading="eager" style={{ display: 'block', objectFit: 'cover', borderRadius: '50%', width: 56, height: 56, flex: '0 0 auto', opacity: 1, visibility: 'visible' }} /> : <span aria-hidden="true" style={{ fontSize: 34, lineHeight: 1, width: 56, height: 56, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto' }}>{item.icon}</span>}{item.img2 ? <img src={item.img2} alt="" width={56} height={56} loading="eager" style={{ display: 'block', objectFit: 'cover', borderRadius: '50%', width: 56, height: 56, flex: '0 0 auto', marginInlineStart: -26, border: '2px solid #f7c948', opacity: 1, visibility: 'visible' }} /> : null}
+            <figcaption style={{ fontWeight: 700, fontSize: 15, color: '#1a1a1a', whiteSpace: 'nowrap', opacity: 1, visibility: 'visible' }}>{item.names[lang]}</figcaption>
           </figure>
         ))}
       </div>
