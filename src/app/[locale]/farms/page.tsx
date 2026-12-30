@@ -35,7 +35,7 @@ export default async function FarmsPage({
   let galleryItems: GalleryItem[] = [];
   try {
     if (settings['farms_gallery']) {
-      galleryItems = JSON.parse(settings['farms_gallery']);
+      galleryItems = JSON.parse(settings['farms_gallery']);       galleryItems = galleryItems.map((item) => item.url.includes('1798108469257') ? { ...item, url: '/images/products/media-generation-edit-the-first-image-keep-the-0-9b1ff5c4-b28c-4127-953d-d0321fd48f8a.webp' } : item);
     }
   } catch (e) {
     console.error('Failed to parse farms gallery', e);
