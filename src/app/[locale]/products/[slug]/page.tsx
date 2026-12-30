@@ -1,3 +1,4 @@
+import { getExportCopy, getProductImageAlt, getProductJsonLd } from "@/utils/seo";
 import { supabaseAdmin as supabase } from "../../../../services/supabaseAdmin";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,12 +16,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
   if (!product) return {};
 
-  const title = `${product.name[resolvedParams.locale] || product.name.en} | Castle Crops`;
-  const description = product.description[resolvedParams.locale] || product.description.en;
+  const title = `${product.name[resolvedParams.locale] || product.name.en} – ${getExportCopy(resolvedParams.locale).title} | Castle Crops`;
+  const description = `${product.description[resolvedParams.locale] || product.description.en} ${getExportCopy(resolvedParams.locale).description}`;
   
   return {
     title,
     description,
+    keywords: [product.name[resolvedParams.locale] || product.name.en, ...getExportCopy(resolvedParams.locale).keywords],
+    alternates: { canonical: `/${resolvedParams.locale}/products/${resolvedParams.slug}`, languages: { en: `/en/products/${resolvedParams.slug}`, ar: `/ar/products/${resolvedParams.slug}`, tr: `/tr/products/${resolvedParams.slug}`, pl: `/pl/products/${resolvedParams.slug}`, fr: `/fr/products/${resolvedParams.slug}`, "x-default": `/en/products/${resolvedParams.slug}` } },
     openGraph: {
       title,
       description,
@@ -65,6 +68,7 @@ export default async function ProductDetailPage({
 
   return (
     <main className="pt-[120px] pb-20">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(getProductJsonLd({ locale, slug, name: product.name[locale] || product.name.en, description: product.description?.[locale] || product.description?.en || "", image: product.image_url, category: categoryTitle })) }} />
       <div className="container">
         {/* Breadcrumbs */}
         <div className="flex items-center gap-2 text-sm text-cream-dim mb-8">
@@ -83,7 +87,7 @@ export default async function ProductDetailPage({
             {product.image_url ? (
               <Image 
                 src={product.image_url} 
-                alt={product.name[locale] || product.name.en} 
+                alt={getProductImageAlt(locale, product.name[locale] || product.name.en)} 
                 fill 
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105" 

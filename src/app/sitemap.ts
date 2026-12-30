@@ -4,7 +4,7 @@ import { supabaseAdmin as supabase } from '../services/supabaseAdmin';
 const LOCALES = ['en', 'ar', 'fr', 'pl', 'tr'];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://example.com';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://castlecrops.com';
 
   const { data: products } = await supabase.from('products').select('slug, updated_at');
   const { data: blogPosts } = await supabase.from('blog_posts').select('slug, updated_at').eq('status', 'published');
@@ -12,17 +12,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sitemap: MetadataRoute.Sitemap = [];
 
   const addRoute = (route: string, lastModified?: string | Date) => {
-    const url = `${baseUrl}${route}`;
-    sitemap.push({
-      url,
+    
+    LOCALES.forEach((locale) => { sitemap.push({
+      url: `${baseUrl}/${locale}${route === "/" ? "" : route}`,
       lastModified: lastModified ? new Date(lastModified) : new Date(),
       alternates: {
         languages: LOCALES.reduce((acc, locale) => {
           acc[locale] = `${baseUrl}/${locale}${route === '/' ? '' : route}`;
           return acc;
-        }, {} as Record<string, string>),
+        }, { "x-default": `${baseUrl}/en${route === "/" ? "" : route}` } as Record<string, string>),
       },
-    });
+    }); });
   };
 
   // Core static routes

@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   await params;
   
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://example.com'),
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://castlecrops.com'),
     icons: {
       icon: [
         { url: '/icon-16x16.png', sizes: '16x16', type: 'image/png' },

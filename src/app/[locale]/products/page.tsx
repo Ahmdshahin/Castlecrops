@@ -1,3 +1,4 @@
+import { getProductImageAlt } from "@/utils/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { supabaseAdmin as supabase } from "../../../services/supabaseAdmin";
 import Link from "next/link";
@@ -99,7 +100,7 @@ export default async function ProductsPage({
               <Link href={`/${locale}/products/${product.slug}`} key={product.id} className="product-card block group transition-all hover:border-gold-dim">
                 {product.image_url ? (
                   <div className="relative w-full h-[240px] overflow-hidden">
-                    <Image sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" src={product.image_url} alt={product.name[locale] || product.name.en} fill className="object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+                    <Image sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" src={product.image_url} alt={getProductImageAlt(locale, product.name[locale] || product.name.en)} fill className="object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
                   </div>
                 ) : (
                   <div className="relative w-full h-[240px] bg-black-soft/50 flex items-center justify-center">

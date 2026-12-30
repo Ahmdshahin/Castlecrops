@@ -10,7 +10,7 @@ import { getSiteSettings } from '../../services/settings';
 
 export const revalidate = 60;
 
-import { generateLocalizedMetadata } from '../../utils/seo';
+import { generateLocalizedMetadata, getOrganizationJsonLd, getExportCopy } from '../../utils/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const resolvedParams = await params;
@@ -60,6 +60,7 @@ export default async function HomePage({
     
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(getOrganizationJsonLd(locale, getExportCopy(locale).description)) }} />
       <section className="hero" id="home">
         <div className="hero-bg">
           <Image src="/images/hero_bg.jpg" alt="Agricultural Illustrations" fill sizes="100vw" className="object-cover opacity-25 mix-blend-lighten" priority />
