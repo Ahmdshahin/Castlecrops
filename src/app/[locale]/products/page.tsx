@@ -83,7 +83,7 @@ export default async function ProductsPage({
         if (catProducts.length === 0) return null; // Don't show empty categories
         
         return (
-        <section id={['dates','olives','pickles','olive-oil','honey','spices','herbs'][categoryIndex] || category.slug} key={category.slug} className="mb-20 scroll-mt-32">
+        <section id={['dates','olives','pickles','olive-oil','honey','spices','herbs'][categoryIndex] || category.slug} key={category.slug} className="mb-20 scroll-mt-32">                   {['dates','olives','pickles','olive-oil','honey','spices','herbs'][categoryIndex] !== category.slug && (<span id={category.slug} className="block scroll-mt-32" aria-hidden="true" />)}
           <div className="section-head">
             <span className="eyebrow">{tPage('ourCollection')}</span>
             <h2>
