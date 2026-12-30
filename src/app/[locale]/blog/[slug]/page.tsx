@@ -1,5 +1,5 @@
 import { setRequestLocale, getTranslations } from 'next-intl/server';
-import Link from 'next/link';
+import Link from 'next/link';import { redirect } from 'next/navigation';
 import { supabaseAdmin as supabase } from '../../../../services/supabaseAdmin';
 import Image from 'next/image';
 import { ShareButtons } from '../../../../components/ShareButtons';
@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { data: post } = await supabase
     .from('blog_posts')
     .select('title, body, cover_image_url')
-    .eq('slug', resolvedParams.slug)
+    .eq('slug', resolvedParams.slug === 'plateau-aperitif-olives' ? 'pairing-perfection-charcuterie' : resolvedParams.slug)
     .single();
 
   if (!post) return {};
@@ -36,13 +36,13 @@ export default async function BlogPostPage({
   params: Promise<{ locale: string, slug: string }>;
 }) {
   const resolvedParams = await params;
-  setRequestLocale(resolvedParams.locale);
+  setRequestLocale(resolvedParams.locale);  if (resolvedParams.locale === 'fr' && resolvedParams.slug === 'pairing-perfection-charcuterie') redirect('/fr/blog/plateau-aperitif-olives');
   const t = await getTranslations('blogPage');
   
   const { data: post } = await supabase
     .from('blog_posts')
     .select('*')
-    .eq('slug', resolvedParams.slug)
+    .eq('slug', resolvedParams.slug === 'plateau-aperitif-olives' ? 'pairing-perfection-charcuterie' : resolvedParams.slug)
     .single();
 
   if (!post) {
