@@ -35,7 +35,7 @@ export default async function FarmsPage({
   let galleryItems: GalleryItem[] = [];
   try {
     if (settings['farms_gallery']) {
-      galleryItems = JSON.parse(settings['farms_gallery']);       galleryItems = galleryItems.map((item) => item.url.includes('1798108469257') ? { ...item, url: '/images/products/media-generation-edit-the-first-image-keep-the-0-9b1ff5c4-b28c-4127-953d-d0321fd48f8a.webp' } : item);
+      galleryItems = JSON.parse(settings['farms_gallery']);       galleryItems = galleryItems.map((item) => (item.url.includes('1798108469257') || item.url.includes('1798322097113')) ? { ...item, url: '/images/products/media-generation-edit-the-first-image-keep-the-0-9b1ff5c4-b28c-4127-953d-d0321fd48f8a.webp' } : item);
     }
   } catch (e) {
     console.error('Failed to parse farms gallery', e);
@@ -48,7 +48,7 @@ export default async function FarmsPage({
       { id: '2', type: 'video', url: 'https://www.youtube.com/embed/ScMzIvxBSi4', isFeatured: true },
       { id: '3', type: 'image', url: '/images/farms/date_palm.jpg', isFeatured: false },
       { id: '4', type: 'image', url: '/images/farms/olive_orchard.jpg', isFeatured: false },
-      { id: '5', type: 'image', url: 'https://pypmryfymdndhuvsptot.supabase.co/storage/v1/object/public/product-images/products/1798322097113-lfvo5.jpg', isFeatured: false },
+      { id: '5', type: 'image', url: '/images/products/media-generation-edit-the-first-image-keep-the-0-9b1ff5c4-b28c-4127-953d-d0321fd48f8a.webp', isFeatured: false },
     ];
   }
 
@@ -177,7 +177,7 @@ export default async function FarmsPage({
             {/* Block 3: Olive Oil Extraction (Image Left, Text Right) */}
             <div className="flex flex-col md:flex-row items-center gap-12 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300">
               <div className="w-full md:w-1/2 relative h-[400px] rounded-2xl overflow-hidden shadow-2xl">
-                <Image src="https://pypmryfymdndhuvsptot.supabase.co/storage/v1/object/public/product-images/products/1798322097113-lfvo5.jpg" alt="Olive Oil Extraction" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-700 hover:scale-105" loading="lazy" />
+                <Image src="/images/products/media-generation-edit-the-first-image-keep-the-0-9b1ff5c4-b28c-4127-953d-d0321fd48f8a.webp" alt="Olive Oil Extraction" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-700 hover:scale-105" loading="lazy" />
               </div>
               <div className="w-full md:w-1/2 space-y-6">
                 <h3 className="text-3xl md:text-4xl text-gold-bright font-serif">
