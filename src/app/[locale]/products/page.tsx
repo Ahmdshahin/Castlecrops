@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { supabaseAdmin as supabase } from "../../../services/supabaseAdmin";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "next/image";import HashScroll from "../../../components/HashScroll";
 import { Database } from "../../../types/supabase";
 import { getSiteSettings } from "../../../services/settings";
 
@@ -67,7 +67,7 @@ export default async function ProductsPage({
       ];
 
   return (
-    <main className="pt-[120px]">
+    <main className="pt-[120px]">      <HashScroll />
       
       {catalogPdfUrl && (
         <div className="container mb-16 text-center">
@@ -78,12 +78,12 @@ export default async function ProductsPage({
         </div>
       )}
 
-      {categoriesList.map((category) => {
+      {categoriesList.map((category, categoryIndex) => {
         const catProducts = groupedProducts[category.slug] || [];
         if (catProducts.length === 0) return null; // Don't show empty categories
         
         return (
-        <section id={category.slug} key={category.slug} className="mb-20">
+        <section id={['dates','olives','pickles','olive-oil','honey','spices','herbs'][categoryIndex] || category.slug} key={category.slug} className="mb-20 scroll-mt-32">
           <div className="section-head">
             <span className="eyebrow">{tPage('ourCollection')}</span>
             <h2>
