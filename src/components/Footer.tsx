@@ -18,7 +18,7 @@ export const Footer = async () => {
           <Image src="/logo_dark.png" alt="Castle Crops Logo" width={64} height={64} className="object-contain mb-4 logo-dark-only" loading="lazy" />
           <Image src="/logo_light.png" alt="Castle Crops Logo" width={64} height={64} className="object-contain mb-4 logo-light-only" loading="lazy" />
           <p>{t('tagline')}</p>
-          <SocialIcons settings={{ ...settings, linkedin_url: 'https://www.linkedin.com/company/castle-crops/' }} className="flex flex-wrap gap-4 mt-6" />
+          <SocialIcons settings={{ ...settings, linkedin_url: 'https://www.linkedin.com/company/castle-crops/', twitter_url: '', threads_url: '' }} className="flex flex-wrap gap-4 mt-6" />
         </div>
         
         <div className="footer-col">
